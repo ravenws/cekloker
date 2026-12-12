@@ -1,0 +1,5 @@
+System,Flag_Level,Scams_Caught,Scam_Recall,Precision,F1,Legit_Flagged,Legit_FPR
+ML only,High Risk or above,82,0.5775,0.7523,0.6534,27,0.009
+Hybrid (ML + rules),High Risk or above,82,0.5775,0.7387,0.6482,29,0.0097
+ML only,Caution or above,133,0.9366,0.1317,0.2309,877,0.2921
+Hybrid (ML + rules),Caution or above,133,0.9366,0.1314,0.2305,879,0.2928

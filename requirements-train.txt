@@ -1,0 +1,6 @@
+# Run the app + retrain the classical TF-IDF models (eda.py, train_classical.py, ...).
+# DistilBERT is deliberately not included: the PyTorch wheel depends on whether the
+# machine has a GPU. See "Optional: DistilBERT" in README.md.
+-r requirements.txt
+seaborn==0.13.2
+lightgbm==4.7.0

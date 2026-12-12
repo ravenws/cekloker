@@ -1,0 +1,13 @@
+"Probe (hand-written, illustrative)",Expected,ML_Score,ML_Tier,Rules_Triggered,Hybrid_Tier
+"ID task scam (KTP + fee), no logo",Scam,0.38,Caution,"upfront_fee, sensitive_data, task_scam, off_platform_contact, unrealistic_pay, too_easy, pressure, id_documents_early",High Risk
+Same ID task scam + faked logo & profile,Scam,0.012,Low Risk,"upfront_fee, sensitive_data, task_scam, off_platform_contact, unrealistic_pay, too_easy, pressure, id_documents_early",High Risk
+"ID overseas job, 'medical check-up' fee",Scam,0.093,Caution,upfront_fee,High Risk
+ID 'admin input data' via Telegram,Scam,0.495,Caution,"off_platform_contact, unrealistic_pay, too_easy, pressure",Caution
+"EN product-rating task scam, faked metadata",Scam,0.27,Caution,"task_scam, off_platform_contact, unrealistic_pay, too_easy",High Risk
+EN fake-cheque equipment scam,Scam,0.112,Caution,cheque_reshipping,High Risk
+"ID accounting job, full metadata",Legit,0.015,Low Risk,,Low Risk
+"Same ID accounting job, no logo/salary/questions",Legit,0.04,Low Risk,,Low Risk
+ID SME coffee shop recruiting via WhatsApp,Legit,0.059,Caution,off_platform_contact,Caution
+ID graduate program stating it is free,Legit,0.007,Low Risk,,Low Risk
+EN junior data analyst,Legit,0.01,Low Risk,,Low Risk
+EN legit job that warns about fees,Legit,0.009,Low Risk,,Low Risk

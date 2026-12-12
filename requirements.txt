@@ -1,0 +1,9 @@
+# Runtime: Streamlit app + served model inference (also what Streamlit Community Cloud installs).
+# scikit-learn is pinned EXACTLY: models/served_model.joblib was pickled with 1.9.1,
+# and loading a pickle with another version can warn or break.
+scikit-learn==1.9.1
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+matplotlib==3.11.2
+streamlit==1.68.0

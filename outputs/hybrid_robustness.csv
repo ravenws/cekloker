@@ -1,0 +1,9 @@
+System,Edit,Scams_Flagged_High_Risk,Evasion_Rate_(no_longer_High_Risk),Fell_to_Low_Risk
+ML only,Add company logo,82,0.11,0.0
+ML only,Add logo + screening questions,82,0.146,0.0
+ML only,Add generic company profile,82,0.476,0.049
+ML only,All of the above,82,0.756,0.049
+Hybrid (ML + rules),Add company logo,82,0.11,0.0
+Hybrid (ML + rules),Add logo + screening questions,82,0.146,0.0
+Hybrid (ML + rules),Add generic company profile,82,0.476,0.049
+Hybrid (ML + rules),All of the above,82,0.756,0.049

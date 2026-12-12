@@ -1,0 +1,11 @@
+Rule,Severity,Fires_On_Scams,Scam_Hit_Rate,Fires_On_Legit,Legit_Hit_Rate
+upfront_fee,critical,0,0.0,0,0.0
+sensitive_data,critical,0,0.0,2,0.0007
+task_scam,critical,0,0.0,0,0.0
+cheque_reshipping,critical,0,0.0,1,0.0003
+off_platform_contact,warning,0,0.0,0,0.0
+free_email,warning,0,0.0,0,0.0
+unrealistic_pay,warning,1,0.007,6,0.002
+too_easy,warning,5,0.0352,32,0.0107
+pressure,warning,6,0.0423,14,0.0047
+id_documents_early,warning,0,0.0,1,0.0003
