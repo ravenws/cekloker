@@ -4,9 +4,7 @@
 
 **An explainable ML model plus bilingual (Indonesian/English) scam rules, evaluated on a leakage-free split and audited for fairness and evasion.**
 
-<!-- After deploying (see "Deploy in 5 minutes"), uncomment and replace YOUR-APP:
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app/?example=id-scam)
--->
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://cekloker-id.streamlit.app/?example=id-scam)
 [![CI](https://github.com/ravenws/cekloker/actions/workflows/ci.yml/badge.svg)](https://github.com/ravenws/cekloker/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
