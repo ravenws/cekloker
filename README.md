@@ -4,10 +4,10 @@
 
 **An explainable ML model plus bilingual (Indonesian/English) scam rules, evaluated on a leakage-free split and audited for fairness and evasion.**
 
-<!-- After deploying (see "Deploy in 5 minutes"), uncomment and replace YOUR-APP / YOUR-USER:
+<!-- After deploying (see "Deploy in 5 minutes"), uncomment and replace YOUR-APP:
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app/?example=id-scam)
-[![CI](https://github.com/YOUR-USER/cekloker/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USER/cekloker/actions/workflows/ci.yml)
 -->
+[![CI](https://github.com/ravenws/cekloker/actions/workflows/ci.yml/badge.svg)](https://github.com/ravenws/cekloker/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?logo=streamlit&logoColor=white)
@@ -148,7 +148,7 @@ ruff check .
 
 1. Push this repo to GitHub. The model file is about 750 KB, so it lives in the repo.
 2. Open [share.streamlit.io](https://share.streamlit.io) → **Create app** → pick the repo, branch `main`, file `app.py`, and **Python 3.12** under *Advanced settings*.
-3. Paste the app URL into the badges at the top of this README and uncomment them. Put `…/?example=id-scam` on your CV.
+3. Paste the app URL into the Streamlit badge at the top of this README and uncomment it. Put `…/?example=id-scam` on your CV.
 
 ### Reproduce training
 
