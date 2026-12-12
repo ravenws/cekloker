@@ -465,7 +465,7 @@ def render_detection_tab(served, distilbert_bundle, model_name: str, thresholds:
         m3.metric("Critical rules", n_crit)
         m4.metric("Warning rules", len(hits) - n_crit)
         st.caption(
-            "The score ranks postings and is uncalibrated. We set the tier cut-offs on cross-validation "
+            "The score ranks postings and is uncalibrated. I set the tier cut-offs on cross-validation "
             "data. Rules can raise a tier and cannot lower it."
         )
 
@@ -663,14 +663,14 @@ def fpr_chart(fairness_df: pd.DataFrame, title: str):
 def render_performance_tab(metadata) -> None:
     st.subheader("1 · Evaluation without train/test leakage")
     st.markdown(
-        f"We removed exact duplicates, then split by group so each employer and each copy-pasted scam sits on "
-        f"one side. We compared models with **{metadata.get('cv_folds', 5)}-fold group cross-validation** on the "
+        f"I removed exact duplicates, then split by group so each employer and each copy-pasted scam sits on "
+        f"one side. I compared models with **{metadata.get('cv_folds', 5)}-fold group cross-validation** on the "
         f"train set, picked each threshold out-of-fold, and scored the test set "
         f"({metadata.get('test_size'):,} postings, {metadata.get('test_fraud')} scams) at the end."
     )
     ablation = read_csv_if_exists(OUTPUTS_DIR / "protocol_ablation.csv")
     if ablation is not None:
-        st.markdown("**Our scores sit below most EMSCAD notebooks** (same model, three protocols):")
+        st.markdown("**These scores sit below most EMSCAD notebooks** (same model, three protocols):")
         st.dataframe(ablation, width="stretch", hide_index=True)
         st.caption(
             "A random split lets the model memorise employers and duplicated scams. "
@@ -705,7 +705,7 @@ def render_performance_tab(metadata) -> None:
             st.markdown("**Rule hit rates (test set)**")
             st.dataframe(read_csv_if_exists(OUTPUTS_DIR / "rule_hits.csv"), width="stretch", hide_index=True)
         with h2:
-            st.markdown("**Challenge set: 12 Indonesian/English postings we wrote** (a regression test)")
+            st.markdown("**Challenge set: 12 Indonesian/English postings I wrote** (a regression test)")
             st.dataframe(
                 read_csv_if_exists(OUTPUTS_DIR / "challenge_set_results.csv"), width="stretch", hide_index=True
             )
@@ -736,12 +736,12 @@ def render_performance_tab(metadata) -> None:
     if robustness is not None:
         st.dataframe(robustness, width="stretch", hide_index=True)
         st.caption(
-            "We took real test-set scams flagged High Risk, added a logo, screening questions and/or a generic "
+            "I took real test-set scams flagged High Risk, added a logo, screening questions and/or a generic "
             "company profile, and scored them again. Evasion rate = share that drops below High Risk."
         )
 
     st.info(
-        "**Known limitations:** we trained the ML model on English US postings from 2012-2014 (EMSCAD). The rule "
+        "**Known limitations:** I trained the ML model on English US postings from 2012-2014 (EMSCAD). The rule "
         "layer covers common Indonesian scam requests, and nobody has tested it on real labelled Indonesian "
         "postings yet. A scammer can fake a logo for free.\n\n"
         "**Human in the loop:** genuine SMEs often post short descriptions without a logo or salary. CekLoker gives "

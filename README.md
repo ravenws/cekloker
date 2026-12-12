@@ -28,13 +28,13 @@ Scammers use fake job postings to collect “registration fees”, KTP photos an
 
 | | |
 |---|---|
-| 🔍 **Leakage found and fixed** | EMSCAD contains 2,164 exact duplicates and many repeated employers. On a random split our Logistic Regression reaches **PR-AUC 0.96**. On a duplicate-free split grouped by employer, the same model scores **0.69**. All results below use the grouped split. |
-| 🧠 **Explanations from the model itself** | We serve Logistic Regression, so the red and green phrases in the app are its per-word contributions to the score. |
-| 🇮🇩 **Rule layer for a documented blind spot** | We trained the model on English US postings from 2012–2014, and it misses Indonesian scams once the scammer fakes a logo. Our 10 bilingual scam-payload rules add **3 false positives among 3,002** legitimate test postings and catch no extra EMSCAD scams. On 12 Indonesian/English postings we wrote alongside the rules, they lift 5 of 6 scams to High Risk. The model alone lifts none. Treat that set as a regression test with 12 examples. |
-| ⚖️ **Fairness audit** | We report the High-Risk false-positive rate per SME-style subgroup with 95% Wilson intervals. The model flags postings without a logo about 6× more often than average. |
+| 🔍 **Leakage found and fixed** | EMSCAD contains 2,164 exact duplicates and many repeated employers. On a random split the Logistic Regression reaches **PR-AUC 0.96**. On a duplicate-free split grouped by employer, the same model scores **0.69**. All results below use the grouped split. |
+| 🧠 **Explanations from the model itself** | I serve Logistic Regression, so the red and green phrases in the app are its per-word contributions to the score. |
+| 🇮🇩 **Rule layer for a documented blind spot** | I trained the model on English US postings from 2012–2014, and it misses Indonesian scams once the scammer fakes a logo. The 10 bilingual scam-payload rules add **3 false positives among 3,002** legitimate test postings and catch no extra EMSCAD scams. On 12 Indonesian/English postings I wrote alongside the rules, they lift 5 of 6 scams to High Risk. The model alone lifts none. Treat that set as a regression test with 12 examples. |
+| ⚖️ **Fairness audit** | I report the High-Risk false-positive rate per SME-style subgroup with 95% Wilson intervals. The model flags postings without a logo about 6× more often than average. |
 | 🥷 **Evasion test** | A scammer who adds a logo, screening questions and a generic profile pushes **68%** of caught scams below High Risk. The app tells users to verify the company even at Low Risk. |
 | 📦 **Batch triage** | Moderators upload a CSV and download a list sorted by risk. The export neutralises spreadsheet formula injection. |
-| 🧪 **Model selection without peeking** | We compared 7 feature and regularisation settings on 15 employer-grouped folds of the train set only, with the selection rule written down before the run. Adding character n-grams and keeping stop words raised CV PR-AUC from 0.678 to 0.705, better on 15 of 15 folds. |
+| 🧪 **Model selection without peeking** | I compared 7 feature and regularisation settings on 15 employer-grouped folds of the train set only, with the selection rule written down before the run. Adding character n-grams and keeping stop words raised CV PR-AUC from 0.678 to 0.705, better on 15 of 15 folds. |
 | ✅ **Engineering** | Unit and end-to-end Streamlit tests, GitHub Actions CI and pinned dependencies. Re-running `train_classical.py` reproduces the four classical models' metrics to the fourth decimal. |
 
 Deep links open an analysed example: `?example=id-scam`, `?example=scam`, `?example=sme`, `?example=normal`.
@@ -56,7 +56,7 @@ flowchart LR
 ```
 
 * **ML model.** Word TF-IDF (1–2 grams, 60k features, stop words kept), character TF-IDF (3–5 grams within words, 40k features), six metadata flags (logo, salary, screening questions, remote, short posting, company profile) and three categories (employment type, experience, education).
-* **Risk tiers.** We picked both cut-offs on out-of-fold predictions. *High Risk* starts at the max-F1 threshold (score ≥ 63.4). *Caution* starts at the score that still catches 85% of scams (≥ 4.3). The score ranks postings; we did not calibrate it as a probability.
+* **Risk tiers.** I picked both cut-offs on out-of-fold predictions. *High Risk* starts at the max-F1 threshold (score ≥ 63.4). *Caution* starts at the score that still catches 85% of scams (≥ 4.3). The score ranks postings; I did not calibrate it as a probability.
 * **Scam rules** ([`src/scam_rules.py`](src/scam_rules.py)) look for the request a scam has to make in the end: upfront fees (`biaya pendaftaran`, “refundable admin fee”), bank or OTP details (`nomor rekening`, `kode OTP`), like-and-share tasks and fake cheques. One of these *critical* rules raises the posting to High Risk. Legitimate SMEs also use WhatsApp, urgency and “no experience needed”, so those count as *warnings*, and a posting needs two to reach Caution. The rules skip negated mentions such as “tidak dipungut biaya” or “we never charge an application fee”. Rules can raise a tier and cannot lower one.
 
 ---
@@ -65,7 +65,7 @@ flowchart LR
 
 ### 1 · Evaluation protocol
 
-We removed duplicates, then split 80/20 by group: postings sharing a company profile (or, without one, a description) stay on the same side. We chose models and thresholds with 5-fold group cross-validation on the train set and scored the test set at the end.
+I removed duplicates, then split 80/20 by group: postings sharing a company profile (or, without one, a description) stay on the same side. I chose models and thresholds with 5-fold group cross-validation on the train set and scored the test set at the end.
 
 | Protocol (same Logistic Regression) | PR-AUC | ROC-AUC | Fraud F1 @ 0.5 |
 |---|---|---|---|
@@ -87,9 +87,9 @@ A random split lets the model memorise employers: “aptitude staffing” appear
 
 LightGBM, Random Forest and Naive Bayes use the word block only; character n-grams went to the linear model that the experiments below selected.
 
-**Served model.** LightGBM and Logistic Regression tie on CV PR-AUC (0.708 vs 0.705, a gap far inside the fold-to-fold std of about 0.10). We serve Logistic Regression because its word weights explain its own scores. An earlier version scored with LightGBM and explained with LR, so the explanation could contradict the score. About 95% of postings are legitimate, so we ignored accuracy when choosing. We kept `C = 8`: C = 16 scores 0.002 higher in [`tune_logreg`](outputs/logreg_tuning.csv), below the 0.01 gain our selection rule demands.
+**Served model.** LightGBM and Logistic Regression tie on CV PR-AUC (0.708 vs 0.705, a gap far inside the fold-to-fold std of about 0.10). I serve Logistic Regression because its word weights explain its own scores. An earlier version scored with LightGBM and explained with LR, so the explanation could contradict the score. About 95% of postings are legitimate, so I ignored accuracy when choosing. I kept `C = 8`: C = 16 scores 0.002 higher in [`tune_logreg`](outputs/logreg_tuning.csv), below the 0.01 gain my selection rule demands.
 
-**How we picked the features** ([`src/experiments.py`](src/experiments.py), [`outputs/experiments.csv`](outputs/experiments.csv)). Every candidate ran on the same 15 folds: 5-fold group CV on the train set, repeated with 3 seeds. Before the run we fixed the rule: a candidate replaces the baseline only if it gains at least 0.01 mean PR-AUC and wins at least 10 of 15 paired folds.
+**How I picked the features** ([`src/experiments.py`](src/experiments.py), [`outputs/experiments.csv`](outputs/experiments.csv)). Every candidate ran on the same 15 folds: 5-fold group CV on the train set, repeated with 3 seeds. Before the run I fixed the rule: a candidate replaces the baseline only if it gains at least 0.01 mean PR-AUC and wins at least 10 of 15 paired folds.
 
 | Candidate (Logistic Regression) | CV PR-AUC | Δ vs baseline | Folds better |
 |---|---|---|---|
@@ -102,9 +102,9 @@ LightGBM, Random Forest and Naive Bayes use the word block only; character n-gra
 
 Two changes carried the gain. Keeping stop words lets the model weigh phrases built from them: "apply using below link" and "no experience" push toward scam, "our" and "will be" toward legitimate. Character n-grams match spelling variants and word fragments the vocabulary lacks.
 
-**What changed on the test set.** We scored the test set once, after the choice. PR-AUC rose from 0.663 to 0.686. At the High-Risk cut-off the new model catches 76 of 142 scams instead of 82, with the same 0.9% false-positive rate. With 142 scams, recall has a 95% interval of about ±0.08, so both counts sit inside each other's noise; the CV result on 15 folds is the stronger evidence. Caution or above flags 53 fewer legitimate postings (824 vs 877) and 2 fewer scams (131 vs 133). The test set also served the earlier model, so treat 0.686 as slightly optimistic.
+**What changed on the test set.** I scored the test set once, after the choice. PR-AUC rose from 0.663 to 0.686. At the High-Risk cut-off the new model catches 76 of 142 scams instead of 82, with the same 0.9% false-positive rate. With 142 scams, recall has a 95% interval of about ±0.08, so both counts sit inside each other's noise; the CV result on 15 folds is the stronger evidence. Caution or above flags 53 fewer legitimate postings (824 vs 877) and 2 fewer scams (131 vs 133). The test set also served the earlier model, so treat 0.686 as slightly optimistic.
 
-**Tiers on the test set.** The app puts 53.5% of scams in High Risk and 38.7% in Caution, 92.3% in total. The cost: 26.6% of legitimate postings get a Caution label and 0.9% get High Risk. We judged a missed scam costlier than an extra caution for an early-warning tool ([trade-off table](outputs/tier_tradeoff.csv)).
+**Tiers on the test set.** The app puts 53.5% of scams in High Risk and 38.7% in Caution, 92.3% in total. The cost: 26.6% of legitimate postings get a Caution label and 0.9% get High Risk. I judged a missed scam costlier than an extra caution for an early-warning tool ([trade-off table](outputs/tier_tradeoff.csv)).
 
 ### 3 · Rule layer: cost and benefit ([`src/evaluate_hybrid.py`](src/evaluate_hybrid.py))
 
@@ -113,15 +113,15 @@ Two changes carried the gain. Keeping stop words lets the model weigh phrases bu
 | ML only | 76 / 142 | 0.745 | 26 / 3,002 | 0.87% |
 | Hybrid (ML + rules) | 76 / 142 | 0.724 | 29 / 3,002 | 0.97% |
 
-| Challenge set (12 postings we wrote) | ML only | Hybrid |
+| Challenge set (12 postings I wrote) | ML only | Hybrid |
 |---|---|---|
 | Modern or Indonesian **scams** at High Risk | 0 / 6 | **5 / 6** (the 6th at Caution) |
 | **Legitimate** postings escalated by rules | n/a | 0 / 6 |
 
 **Reading these numbers.**
 * No critical rule fires on any of the 142 EMSCAD test scams. Those 2012–2014 scams seldom state the payment request, and EMSCAD masks emails, phone numbers and URLs. On EMSCAD the rules cost 3 false positives and gain nothing.
-* The rules target scams EMSCAD lacks: Indonesian text, task scams and fees for a “medical check-up”. The ML model misses these, most of all once the metadata looks legitimate. We wrote the 12 challenge postings ourselves, so they show the gap and guard against regressions. They do not measure accuracy.
-* We wrote the rules from public scam advisories. After a first test-set run we narrowed them using train-split evidence: “mystery shopper” and the company name “MoneyGram” had fired on legitimate train postings. A second test run produced identical numbers.
+* The rules target scams EMSCAD lacks: Indonesian text, task scams and fees for a “medical check-up”. The ML model misses these, most of all once the metadata looks legitimate. I wrote the 12 challenge postings myself, so they show the gap and guard against regressions. They do not measure accuracy.
+* I wrote the rules from public scam advisories. After a first test-set run I narrowed them using train-split evidence: “mystery shopper” and the company name “MoneyGram” had fired on legitimate train postings. A second test run produced identical numbers.
 
 ### 4 · Responsible AI
 
@@ -135,7 +135,7 @@ Two changes carried the gain. Keeping stop words lets the model weigh phrases bu
 
 EMSCAD has no company-size label, so “SME-style” is a proxy, and n = 31 gives a wide interval.
 
-**Evasion** ([`outputs/hybrid_robustness.csv`](outputs/hybrid_robustness.csv)). We took the 76 test scams flagged High Risk and added a logo, screening questions and a one-line generic profile. 68% dropped below High Risk: most to Caution, 5 to Low. Like for like, 24 scams stay at High Risk after the full edit, against 20 for the previous model. Scammers can fake metadata for free, so the rule layer reads the payment and data requests in the text.
+**Evasion** ([`outputs/hybrid_robustness.csv`](outputs/hybrid_robustness.csv)). I took the 76 test scams flagged High Risk and added a logo, screening questions and a one-line generic profile. 68% dropped below High Risk: most to Caution, 5 to Low. Like for like, 24 scams stay at High Risk after the full edit, against 20 for the previous model. Scammers can fake metadata for free, so the rule layer reads the payment and data requests in the text.
 
 **Governance.** CekLoker flags postings for a person to review. Moderators should check each flagged posting before acting, and the tool bans no one. The app stores no input and calls no external API. Private deployments can set `APP_PASSWORD` to enable a password gate with per-IP rate limiting.
 
@@ -228,15 +228,12 @@ DistilBERT uses the same group split and takes its thresholds from a group-aware
 └── .github/workflows/ci.yml    # Lint + tests on each push
 ```
 
-<!--
-## Team
-Built as a team final project for an undergraduate Artificial Intelligence course.
-- **Your Name**: (what YOU built, e.g. leakage-free evaluation protocol, hybrid rule layer, Streamlit app)
-- Teammate: ...
--->
+## Author
+
+**Raven Winston Setiawan** ([@ravenws](https://github.com/ravenws)), solo project: data cleaning, the leakage-free evaluation, model selection, the bilingual rule layer, the Streamlit app and the tests. CekLoker started as a final project for an undergraduate Artificial Intelligence course.
 
 ## 🇮🇩 Ringkasan
 
-CekLoker menilai risiko lowongan kerja dengan dua lapis: model ML yang bisa menjelaskan skornya, dan aturan pola penipuan dwibahasa yang mencari permintaan biaya pendaftaran, nomor rekening, OTP, KTP, tugas *like & share*, serta cek palsu. Kami menghapus duplikat dan membagi data per perusahaan agar model tidak menghafal pemberi kerja. Kami juga mengukur *false positive* pada lowongan bergaya UMKM dan menguji apakah logo palsu bisa mengelabui model. Hasilnya berupa peringatan dini untuk ditinjau manusia; CekLoker tidak memblokir siapa pun.
+CekLoker menilai risiko lowongan kerja dengan dua lapis: model ML yang bisa menjelaskan skornya, dan aturan pola penipuan dwibahasa yang mencari permintaan biaya pendaftaran, nomor rekening, OTP, KTP, tugas *like & share*, serta cek palsu. Saya menghapus duplikat dan membagi data per perusahaan agar model tidak menghafal pemberi kerja. Saya juga mengukur *false positive* pada lowongan bergaya UMKM dan menguji apakah logo palsu bisa mengelabui model. Hasilnya berupa peringatan dini untuk ditinjau manusia; CekLoker tidak memblokir siapa pun.
 
 **Dataset:** EMSCAD (CC0), 17,880 postings, 15,716 after removing exact duplicates. **License:** Apache 2.0.
