@@ -519,7 +519,8 @@ def render_detection_tab(served, distilbert_bundle, model_name: str, thresholds:
         else:
             st.caption(
                 "Contribution = the word's weight in the served Logistic Regression × its TF-IDF value in this "
-                "posting: its term in the model's log-odds, so a larger number pushes the score up more."
+                "posting: its term in the model's log-odds, so a larger number pushes the score up more. "
+                "Character 3-5-gram features also feed the score; the table lists whole words only."
             )
 
     with st.expander("🧾 Applicant safety checklist (before you apply)", expanded=final_tier != "Low Risk"):

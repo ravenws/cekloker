@@ -5,7 +5,6 @@ import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
@@ -13,7 +12,7 @@ sys.path.insert(0, str(BASE_DIR / "src"))
 
 import eda  # noqa: E402
 from src.core import RANDOM_STATE, build_features, group_train_test_split  # noqa: E402
-from train_classical import OUTPUTS_DIR, SERVED_MODEL, build_models, build_preprocessor, load_clean  # noqa: E402
+from train_classical import OUTPUTS_DIR, SERVED_MODEL, build_models, load_clean, make_pipeline  # noqa: E402
 
 
 def load_raw_with_duplicates() -> pd.DataFrame:
@@ -30,7 +29,7 @@ def load_raw_with_duplicates() -> pd.DataFrame:
 
 def score(train_df: pd.DataFrame, test_df: pd.DataFrame) -> dict:
     clf = clone(build_models()[SERVED_MODEL])
-    pipe = Pipeline([("preprocessor", build_preprocessor()), ("classifier", clf)])
+    pipe = make_pipeline(SERVED_MODEL, clf)
     pipe.fit(train_df, train_df["fraudulent"].values)
     prob = pipe.predict_proba(test_df)[:, 1]
     y = test_df["fraudulent"].values

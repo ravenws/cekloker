@@ -49,25 +49,46 @@ LOGREG_C = 8.0
 TRADEOFF_TARGETS = [0.95, 0.90, 0.85, 0.80, 0.75]
 
 
-def build_preprocessor() -> ColumnTransformer:
-    return ColumnTransformer(
-        transformers=[
+def build_preprocessor(char_ngrams: bool = False) -> ColumnTransformer:
+    """Word TF-IDF (+ optional character n-grams), metadata flags and one-hot categories.
+
+    Settings come from src/experiments.py (candidate G, picked on train-only group CV).
+    The word block must stay first and be named "text": core.explain_linear_text reads
+    the first len(vocabulary) coefficients as the per-word weights.
+    """
+    blocks = [
+        (
+            "text",
+            TfidfVectorizer(max_features=60000, ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+            "combined_text",
+        )
+    ]
+    if char_ngrams:
+        blocks.append(
             (
-                "text",
-                TfidfVectorizer(max_features=15000, ngram_range=(1, 2), stop_words="english", sublinear_tf=True),
+                "char",
+                TfidfVectorizer(
+                    analyzer="char_wb", ngram_range=(3, 5), max_features=40000, min_df=3, sublinear_tf=True
+                ),
                 "combined_text",
-            ),
-            ("num", MinMaxScaler(), NUM_COLS),
-            ("cat", OneHotEncoder(handle_unknown="ignore"), CAT_COLS),
-        ],
-        sparse_threshold=0.3,
-    )
+            )
+        )
+    blocks += [("num", MinMaxScaler(), NUM_COLS), ("cat", OneHotEncoder(handle_unknown="ignore"), CAT_COLS)]
+    return ColumnTransformer(blocks, sparse_threshold=0.3)
+
+
+# Only the linear served model gets character n-grams; tree models and NB use the word block.
+CHAR_NGRAM_MODELS = {"Logistic Regression"}
+
+
+def make_pipeline(name: str, clf) -> Pipeline:
+    return Pipeline([("preprocessor", build_preprocessor(name in CHAR_NGRAM_MODELS)), ("classifier", clone(clf))])
 
 
 def build_models() -> dict:
     models = {
         "Logistic Regression": LogisticRegression(
-            max_iter=3000, class_weight="balanced", C=LOGREG_C, random_state=RANDOM_STATE
+            max_iter=5000, class_weight="balanced", C=LOGREG_C, random_state=RANDOM_STATE
         ),
         "Multinomial NB": MultinomialNB(alpha=0.5),
         "Random Forest": RandomForestClassifier(
@@ -99,14 +120,14 @@ def load_clean() -> pd.DataFrame:
     return df
 
 
-def out_of_fold_probs(clf, train_df: pd.DataFrame) -> tuple[np.ndarray, list[float]]:
+def out_of_fold_probs(clf, train_df: pd.DataFrame, name: str = SERVED_MODEL) -> tuple[np.ndarray, list[float]]:
     y = train_df["fraudulent"].values
     groups = make_groups(train_df)
     oof = np.zeros(len(train_df))
     fold_pr_auc = []
     cv = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_STATE)
     for tr_idx, va_idx in cv.split(train_df, y, groups):
-        pipe = Pipeline([("preprocessor", build_preprocessor()), ("classifier", clone(clf))])
+        pipe = make_pipeline(name, clf)
         pipe.fit(train_df.iloc[tr_idx], y[tr_idx])
         oof[va_idx] = pipe.predict_proba(train_df.iloc[va_idx])[:, 1]
         fold_pr_auc.append(average_precision_score(y[va_idx], oof[va_idx]))
@@ -138,6 +159,8 @@ def save_top_features(lr_pipe: Pipeline, out_path: Path) -> None:
     pre = lr_pipe.named_steps["preprocessor"]
     coefs = lr_pipe.named_steps["classifier"].coef_[0]
     feat_df = pd.DataFrame({"Feature": pre.get_feature_names_out(), "Weight": coefs})
+    # Character n-grams ("char__") are fragments like " fee" and read poorly; list words and metadata only.
+    feat_df = feat_df[~feat_df["Feature"].str.startswith("char__")]
     feat_df["Clean_Feature"] = (
         feat_df["Feature"]
         .str.replace("text__", "", regex=False)
@@ -169,10 +192,10 @@ def main() -> None:
     results, fitted, test_probs, oof_store = [], {}, {}, {}
     for name, clf in build_models().items():
         print(f"[{name}] {N_FOLDS}-fold group CV on train...")
-        oof, fold_scores = out_of_fold_probs(clf, train_df)
+        oof, fold_scores = out_of_fold_probs(clf, train_df, name)
         threshold = threshold_max_f1(y_train, oof)
 
-        pipe = Pipeline([("preprocessor", build_preprocessor()), ("classifier", clone(clf))])
+        pipe = make_pipeline(name, clf)
         pipe.fit(train_df, y_train)
         prob = pipe.predict_proba(test_df)[:, 1]
 

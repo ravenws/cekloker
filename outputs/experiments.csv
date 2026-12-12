@@ -1,0 +1,9 @@
+Candidate,Servable,CV_PR_AUC_Mean,CV_PR_AUC_Std,Delta_vs_Baseline,Folds_Better,Selected
+"G. D + char_wb 3-5g (40k), C=8",True,0.7054,0.1147,0.0274,15/15,True
+"F. Baseline + char_wb 3-5g (40k), C=16",True,0.7002,0.1124,0.0222,15/15,False
+"D. Word 1-2g, no stop words, min_df=2, 60k, C=8",True,0.6978,0.1138,0.0197,12/15,False
+"H. Rank-average LR baseline + LightGBM, comparison only",False,0.6973,0.1065,0.0193,11/15,False
+"E. Baseline + char_wb 3-5g (40k), C=8",True,0.6968,0.1139,0.0188,14/15,False
+"C. Baseline, C=32",True,0.6837,0.1176,0.0056,10/15,False
+"B. Baseline, C=16",True,0.6828,0.1166,0.0047,12/15,False
+"A. Baseline: word 1-2g (15k, EN stop words), C=8",True,0.678,0.1158,0.0,0/15,False

@@ -2,8 +2,8 @@
   "served_model": "Logistic Regression",
   "risk_thresholds": {
     "Logistic Regression": {
-      "caution": 0.0582,
-      "high": 0.7112,
+      "caution": 0.0433,
+      "high": 0.6343,
       "caution_target_recall": 0.85
     },
     "DistilBERT": {
